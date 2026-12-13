@@ -84,9 +84,12 @@ body.preview-logo .home-hero::after{background-image:var(--preview-logo)!importa
 }
 @media(min-width:801px){.menu-shade{display:none}}
 </style>
-</head>
+<style>
+.pwa-toolbar{display:flex;align-items:center;gap:10px}.pwa-heading{flex:1;min-width:0}.pwa-actions{display:flex;gap:6px}.pwa-actions button,#mobileMenu{width:44px;height:44px;padding:0;position:relative;align-items:center;justify-content:center;font-size:24px}.pwa-actions button{display:flex}#pwaCount{position:absolute;right:-3px;top:-4px;background:#b42318;color:white;border-radius:12px;font-size:11px;padding:2px 5px}#pwaUpdate,#pwaStatus{font-size:13px;color:white}#pwaUpdate:not([hidden]){padding:8px 0}#pwaApply{padding:6px 10px}#pwaStatus:empty{display:none}
+@media(max-width:800px){body{padding-top:0!important}header{position:sticky;top:0;z-index:22;background:#264967!important;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 10px!important;box-shadow:0 3px 12px #132e4b44}header h1{font-size:clamp(15px,4vw,21px)!important}header p{display:none}#mobileMenu{display:flex;position:relative;top:auto;left:auto;flex-shrink:0;z-index:auto}.sidebar{top:var(--pwa-header-height,110px)!important}.pwa-actions{flex-shrink:0}.menu-shade{z-index:19}main{scroll-margin-top:var(--pwa-header-height,110px)}html{scroll-padding-top:var(--pwa-header-height,110px)}}
+</style></head>
 <body class="home-mode">
-<button id="mobileMenu" class="mobile-menu" type="button" aria-label="Меню" aria-controls="sideNav" aria-expanded="false">☰</button>
+
 <div id="menuShade" class="menu-shade" aria-hidden="true"></div>
 <aside id="sideNav" class="sidebar" aria-label="Негизги меню">
  <div class="school-brand"><img src="assets/school97-logo.png" alt="№97 мектептин эмблемасы"><div><strong data-ky="Өз ара сабакка кирүү" data-ru="Взаимопосещение уроков">Өз ара сабакка кирүү</strong><small id="sideSchoolName" data-ky="№97 жалпы билим берүү мектеби" data-ru="Общеобразовательная школа №97">№97 жалпы билим берүү мектеби</small></div></div>
@@ -103,7 +106,7 @@ body.preview-logo .home-hero::after{background-image:var(--preview-logo)!importa
  <button id="sideLogin" type="button" data-ky="Кирүү" data-ru="Вход">Кирүү</button>
  <button id="sideLogout" type="button" class="hidden" data-ky="Аккаунттан чыгуу" data-ru="Выйти">Аккаунттан чыгуу</button></div>
 </aside>
-<header><h1 data-ky="Өз ара сабакка кирүү" data-ru="Взаимопосещение уроков">Өз ара сабакка кирүү</h1><p data-ky="5 негизги критерий • 3 деңгээл • Онлайн мониторинг" data-ru="5 основных критериев • 3 уровня • Онлайн-мониторинг">5 негизги критерий • 3 деңгээл • Онлайн мониторинг</p></header>
+<header><div class="pwa-toolbar"><button id="mobileMenu" class="mobile-menu" type="button" aria-label="Меню" aria-controls="sideNav" aria-expanded="false">☰</button><div class="pwa-heading"><h1 data-ky="Өз ара сабакка кирүү" data-ru="Взаимопосещение уроков">Өз ара сабакка кирүү</h1><p data-ky="5 негизги критерий • 3 деңгээл • Онлайн мониторинг" data-ru="5 основных критериев • 3 уровня • Онлайн-мониторинг">5 негизги критерий • 3 деңгээл • Онлайн мониторинг</p></div><div class="pwa-actions"><button id="pwaRefresh" type="button" aria-label="Жаңыртуу">↻</button><button id="pwaBell" type="button" aria-label="Билдирүүлөр"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="pwaCount" hidden></span></button></div></div><div id="pwaUpdate" hidden><span id="pwaUpdateText"></span> <button id="pwaApply" type="button">Жаңыртуу</button></div><div id="pwaStatus" role="status"></div></header>
 <main>
 <section id="home" class="home-panel">
  <div class="home-hero card"><img class="hero-logo" src="assets/school97-logo.png" alt="№97 мектеп"><div class="hero-copy"><span class="eyebrow" data-ky="МЕКТЕПТИК МОНИТОРИНГ" data-ru="ШКОЛЬНЫЙ МОНИТОРИНГ">МЕКТЕПТИК МОНИТОРИНГ</span><h2 data-ky="Биргелешкен өнүгүүнүн кадамдары" data-ru="Шаги совместного развития">Биргелешкен өнүгүүнүн кадамдары</h2><p id="homeWelcome">Ар бир талдоо — кесиптик өсүүгө карай жасалган кадам!</p></div></div>
@@ -123,7 +126,7 @@ body.preview-logo .home-hero::after{background-image:var(--preview-logo)!importa
 <div id="noticeInbox" class="hidden"><h3 data-ky="Менин билдирүүлөрүм" data-ru="Мои уведомления">Менин билдирүүлөрүм</h3><div id="noticeInboxList"></div></div>
 </section>
 <section id="siteSettings" class="card hidden"><h2 data-ky="Орнотуулар" data-ru="Настройки">Орнотуулар</h2><p data-ky="Сайттын тилин сол менюдан алмаштырыңыз. Сырсөздү жеке кабинеттен өзгөртө аласыз." data-ru="Язык сайта можно изменить в левом меню. Пароль можно сменить в личном кабинете.">Сайттын тилин сол менюдан алмаштырыңыз. Сырсөздү жеке кабинеттен өзгөртө аласыз.</p><button type="button" id="settingsAccount" data-ky="Жеке кабинетке өтүү" data-ru="Перейти в личный кабинет">Жеке кабинетке өтүү</button>
-<div class="design-preview hidden" id="designPreviewPanel">
+<p>Sabak Monitoring · v0.3.0</p><button type="button" id="pwaPermission" data-ky="Телефон билдирүүлөрүнө уруксат берүү" data-ru="Разрешить уведомления телефона">Телефон билдирүүлөрүнө уруксат берүү</button><p id="pwaPermissionStatus" role="status"></p><div class="design-preview hidden" id="designPreviewPanel">
  <h3 data-ky="Мектептин жасалгасы — алдын ала көрүү" data-ru="Оформление школы — предварительный просмотр">Мектептин жасалгасы — алдын ала көрүү</h3>
  <p data-ky="Сүрөттөр ушул браузерде гана убактылуу көрсөтүлөт. Серверге жүктөлбөйт жана башка колдонуучуларга көрүнбөйт. Мектеп администратору үчүн туруктуу сактоо кийинки коопсуз жаңыртууда кошулат." data-ru="Изображения временно отображаются только в этом браузере. Они не загружаются на сервер и не видны другим пользователям. Сохранение для администратора школы появится после настройки защищённого доступа.">Сүрөттөр ушул браузерде гана убактылуу көрсөтүлөт. Серверге жүктөлбөйт жана башка колдонуучуларга көрүнбөйт. Мектеп администратору үчүн туруктуу сактоо кийинки коопсуз жаңыртууда кошулат.</p>
  <label data-ky="Фондук сүрөт (JPG, PNG, WebP)" data-ru="Фоновое изображение (JPG, PNG, WebP)">Фондук сүрөт (JPG, PNG, WebP)</label><div class="localized-file-picker"><label class="file-picker-button" for="previewBackground" role="button" tabindex="0" data-ky="Файлды тандоо" data-ru="Выбрать файл">Файлды тандоо</label><span id="previewBackgroundName" class="file-picker-name" data-ky="Файл тандалган жок" data-ru="Файл не выбран">Файл тандалган жок</span><input id="previewBackground" class="file-picker-native" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Фондук сүрөт"></div>
@@ -335,7 +338,7 @@ window.__sabakRecoveryCallback = /(?:[?#&])(?:code|access_token|token_hash)=/.te
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="app.js?v=20261213-fix2"></script>
-<script src="ui.js?v=20261213-fix2"></script>
+<script src="ui.js?v=20261213-fix3"></script>
 <script src="i18n.js?v=20261210-subject1"></script>
 <script src="design-preview.js?v=20261026-v18"></script>
 <script src="notices.js?v=20261026-v12fix2"></script>
@@ -353,6 +356,6 @@ window.__sabakRecoveryCallback = /(?:[?#&])(?:code|access_token|token_hash)=/.te
   });
 })();
 </script>
-<script src="pwa.js"></script>
+<script src="pwa.js?v=0.3.0"></script>
 </body>
 </html>

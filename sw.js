@@ -1,5 +1,5 @@
 // No caching of authentication, school records, API requests or application pages.
-const CACHE = 'sabak-pwa-assets-v2';
+const CACHE = 'sabak-pwa-assets-v3';
 const OFFLINE = './offline.html';
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.add(OFFLINE)).then(() => self.skipWaiting()));
@@ -9,5 +9,5 @@ self.addEventListener('activate', event => {
 });
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || event.request.mode !== 'navigate' || new URL(event.request.url).origin !== self.location.origin) return;
-  event.respondWith(fetch(event.request).catch(() => caches.match(OFFLINE)));
+  event.respondWith(fetch(event.request,{cache:"no-store"}).catch(() => caches.match(OFFLINE)));
 });
