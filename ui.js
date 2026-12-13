@@ -55,7 +55,7 @@
  $('homeStart').addEventListener('click',()=>go('teacher'));
  $('settingsAccount').addEventListener('click',()=>go('cabinet'));
  $('sideLogin').addEventListener('click',()=>go('cabinet'));
- $('sideLogout').addEventListener('click',async()=>{if (typeof client!=='undefined' && client) {await client.auth.signOut();}go('home');});
+ $('sideLogout').addEventListener('click',async()=>{if (typeof client!=='undefined' && client) {if(window.sabakPushBeforeLogout && !await window.sabakPushBeforeLogout()) return; await client.auth.signOut();}go('home');});
  menu.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
  $('siteLanguage').addEventListener('change',e=>{lang=e.target.value;localStorage.setItem('sabak-language',lang);translate();if(current==='cabinet')window.sabakNoticesCabinet?.()});
  // Sync with the old tab buttons if the app triggers them itself.

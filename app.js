@@ -351,7 +351,7 @@ $('login').onsubmit = async e => {
   await checkSession();
   await updateTestModeAccess();
 };
-$('logout').onclick = async () => { await client?.auth.signOut(); all=[]; isAdmin=false; isSuperAdminUser=false; adminSchoolId=null; $('loginError').textContent=''; await checkSession(); await updateTestModeAccess(); await updateSurveyAccess(); };
+$('logout').onclick = async () => { if(window.sabakPushBeforeLogout && !await window.sabakPushBeforeLogout()) return; await client?.auth.signOut(); all=[]; isAdmin=false; isSuperAdminUser=false; adminSchoolId=null; $('loginError').textContent=''; await checkSession(); await updateTestModeAccess(); await updateSurveyAccess(); };
 async function loadDashboard() {
   try {
     $('adminError').textContent = ''; all=[]; let start=0;
@@ -751,7 +751,7 @@ $('passwordRecoveryForm').onsubmit = async event => {
     if (error) throw error;
     status.textContent = 'Сырсөз ийгиликтүү жаңыртылды. Эми жаңы сырсөз менен кириңиз.';
     event.target.reset();
-    await client.auth.signOut();
+    if(window.sabakPushBeforeLogout && !await window.sabakPushBeforeLogout()) return; await client.auth.signOut();
     passwordRecoveryMode = false;
     try { sessionStorage.removeItem(recoveryPendingKey); } catch (_) {}
     history.replaceState(null, '', window.location.pathname);
@@ -802,6 +802,7 @@ async function loadCabinet() {
   $('cabinetStatus').textContent = 'Талдоочунун аты-жөнү жеке кабинетте көрсөтүлбөйт.';
   renderCabinetReviews(reviews);
   cabinetPdfReviews = reviews;
+  window.sabakPushReviewsLoaded?.();
 }
 $('cabinetLogin').onsubmit = async event => {
   event.preventDefault();
@@ -852,7 +853,7 @@ $('changeOwnPasswordForm').onsubmit = async event => {
 };
 $('cabinetLogout').onclick = async () => {
   if (!client) return;
-  await client.auth.signOut();
+  if(window.sabakPushBeforeLogout && !await window.sabakPushBeforeLogout()) return; await client.auth.signOut();
   all=[];isAdmin=false;isSuperAdminUser=false;adminSchoolId=null;
   $('cabinetTotal').textContent='0';
   $('cabinetRecent').textContent='0';
@@ -990,7 +991,7 @@ $('getSignupCode').onclick = async () => {
       ? await client.auth.resend({type:'signup',email,options:{emailRedirectTo:redirect}})
       : await client.auth.signUp({email,password,options:{emailRedirectTo:redirect}});
     if (result.error) throw result.error;
-    if (result.data?.session) { await client.auth.signOut(); throw new Error('Email confirmation must be enabled'); }
+    if (result.data?.session) { if(window.sabakPushBeforeLogout && !await window.sabakPushBeforeLogout()) return; await client.auth.signOut(); throw new Error('Email confirmation must be enabled'); }
     signupEmail = email; resendAfter = Date.now()+60000;
     form.elements.email.readOnly = true; form.elements.password.readOnly = true;
     status.textContent = 'Почтаңызды жана Спам папкасын текшериңиз.';
@@ -1079,7 +1080,7 @@ $('submitTeacherLinkRequest').onclick = async () => {
     if (error) throw error;
     $('teacherLinkStatus').textContent = 'Арыз жөнөтүлдү. Мектеп администраторунун бекитүүсүн күтүңүз.';
     await loadLinkRequestStatus();
-    await client.auth.signOut();
+    if(window.sabakPushBeforeLogout && !await window.sabakPushBeforeLogout()) return; await client.auth.signOut();
     await loadCabinet(); await updateSurveyAccess();
     chooseAuth('login');
     $('cabinetLoginError').textContent = 'Арыз жөнөтүлдү. Мектеп администраторунун бекитүүсүн күтүңүз.';
@@ -1292,7 +1293,7 @@ $('directorLoginForm').onsubmit = async e => {
   finally { button.disabled = false; }
 };
 $('directorLogout').onclick = async () => {
-  await client?.auth.signOut();
+  if(window.sabakPushBeforeLogout && !await window.sabakPushBeforeLogout()) return; await client?.auth.signOut();
   directorRows = []; directorSchoolId = null;
   await loadDirectorDashboard();
   await checkSession();

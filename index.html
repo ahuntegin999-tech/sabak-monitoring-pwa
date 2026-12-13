@@ -9,6 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Өз ара сабакка кирүү</title>
 <style>
+.pwa-version{font-family:ui-monospace,Consolas,monospace;font-weight:700;letter-spacing:.22em;text-align:center;opacity:.8;margin:8px 0 16px;font-size:12px}
+
 :root{font-family:system-ui,-apple-system,sans-serif;color:#16223a;background:#f2f5fa}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column}header{background:#122b54;color:white;padding:24px max(20px,calc((100% - 960px)/2))}h1{margin:0;font-size:clamp(23px,4vw,34px)}header p{color:#d4e4ff;margin-bottom:0}main{max-width:960px;width:100%;flex:1;margin:24px auto;padding:0 16px}.card{background:white;border-radius:16px;padding:24px;margin:16px 0;box-shadow:0 4px 22px #10284b12}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;margin:7px 0 15px}label{font-weight:600}button{background:#1c5cba;border:0;color:white;padding:12px 19px;border-radius:10px;cursor:pointer;font:inherit;font-weight:650}button:disabled{opacity:.5;cursor:wait}.secondary{background:#e6edf7;color:#17335a}.danger{background:#b42318}.hidden{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap}.question{padding:15px 0;border-bottom:1px solid #e5eaf1}.question p{font-weight:650}.option{display:block;padding:10px;margin:7px 0;border:1px solid #d8e0eb;border-radius:9px;font-weight:400;cursor:pointer}.option:has(input:checked){border-color:#2563eb;background:#edf5ff}.option input{width:auto;margin:0 9px 0 0}.muted{color:#64748b}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:#f1f6ff;border-radius:12px;padding:18px}.stat strong{font-size:30px;display:block}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}th{background:#f2f5fb}.scroll{overflow:auto}.bar{height:12px;background:#e6eaf2;border-radius:10px;overflow:hidden}.fill{height:100%;background:#2563eb}.error{color:#b42318}.success{color:#167548}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.notice{background:#fff6d9;border:1px solid #efd787;border-radius:10px;padding:12px}.smallbtn{font-size:12px;padding:6px 9px}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.filters label{display:block}.empty{color:#64748b;padding:14px}.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}.check-grid label{font-weight:400;padding:9px;border:1px solid #d8e0eb;border-radius:9px}.check-grid input{width:auto;margin:0 8px 0 0}.section-heading{margin-top:28px;border-top:2px solid #e5eaf1;padding-top:22px}.site-footer{margin-top:auto;background:#122b54;color:#e4edfc;padding:32px 16px}.site-footer blockquote{max-width:760px;margin:0 auto 12px;font-size:clamp(16px,2.5vw,21px);font-weight:650;line-height:1.6}.site-footer small{color:#b9ccec}details{min-width:220px;max-width:400px}details p{line-height:1.5;overflow-wrap:anywhere}summary{cursor:pointer;color:#17335a;font-weight:600}
 
 /* 2026-10-26 visual redesign: original application IDs and event handlers preserved */
@@ -93,6 +95,7 @@ body.preview-logo .home-hero::after{background-image:var(--preview-logo)!importa
 <div id="menuShade" class="menu-shade" aria-hidden="true"></div>
 <aside id="sideNav" class="sidebar" aria-label="Негизги меню">
  <div class="school-brand"><img src="assets/school97-logo.png" alt="№97 мектептин эмблемасы"><div><strong data-ky="Өз ара сабакка кирүү" data-ru="Взаимопосещение уроков">Өз ара сабакка кирүү</strong><small id="sideSchoolName" data-ky="№97 жалпы билим берүү мектеби" data-ru="Общеобразовательная школа №97">№97 жалпы билим берүү мектеби</small></div></div>
+ <div class="pwa-version">V 0.4.0</div>
  <nav class="side-links">
   <button type="button" data-go="home" data-ky="Башкы бет" data-ru="Главная" class="active">Башкы бет</button>
   <button type="button" data-go="teacher" data-ky="Сабакка талдоо берүү" data-ru="Анализ урока">Сабакка талдоо берүү</button>
@@ -126,7 +129,7 @@ body.preview-logo .home-hero::after{background-image:var(--preview-logo)!importa
 <div id="noticeInbox" class="hidden"><h3 data-ky="Менин билдирүүлөрүм" data-ru="Мои уведомления">Менин билдирүүлөрүм</h3><div id="noticeInboxList"></div></div>
 </section>
 <section id="siteSettings" class="card hidden"><h2 data-ky="Орнотуулар" data-ru="Настройки">Орнотуулар</h2><p data-ky="Сайттын тилин сол менюдан алмаштырыңыз. Сырсөздү жеке кабинеттен өзгөртө аласыз." data-ru="Язык сайта можно изменить в левом меню. Пароль можно сменить в личном кабинете.">Сайттын тилин сол менюдан алмаштырыңыз. Сырсөздү жеке кабинеттен өзгөртө аласыз.</p><button type="button" id="settingsAccount" data-ky="Жеке кабинетке өтүү" data-ru="Перейти в личный кабинет">Жеке кабинетке өтүү</button>
-<p>Sabak Monitoring · v0.3.0</p><button type="button" id="pwaPermission" data-ky="Телефон билдирүүлөрүнө уруксат берүү" data-ru="Разрешить уведомления телефона">Телефон билдирүүлөрүнө уруксат берүү</button><p id="pwaPermissionStatus" role="status"></p><div class="design-preview hidden" id="designPreviewPanel">
+<button type="button" id="pwaPermission" data-ky="Телефон билдирүүлөрүнө уруксат берүү" data-ru="Разрешить уведомления телефона">Телефон билдирүүлөрүнө уруксат берүү</button><button type="button" id="pwaDisable" data-ky="Телефон билдирүүлөрүн өчүрүү" data-ru="Отключить уведомления телефона">Телефон билдирүүлөрүн өчүрүү</button><p id="pwaPermissionStatus" role="status"></p><div class="design-preview hidden" id="designPreviewPanel">
  <h3 data-ky="Мектептин жасалгасы — алдын ала көрүү" data-ru="Оформление школы — предварительный просмотр">Мектептин жасалгасы — алдын ала көрүү</h3>
  <p data-ky="Сүрөттөр ушул браузерде гана убактылуу көрсөтүлөт. Серверге жүктөлбөйт жана башка колдонуучуларга көрүнбөйт. Мектеп администратору үчүн туруктуу сактоо кийинки коопсуз жаңыртууда кошулат." data-ru="Изображения временно отображаются только в этом браузере. Они не загружаются на сервер и не видны другим пользователям. Сохранение для администратора школы появится после настройки защищённого доступа.">Сүрөттөр ушул браузерде гана убактылуу көрсөтүлөт. Серверге жүктөлбөйт жана башка колдонуучуларга көрүнбөйт. Мектеп администратору үчүн туруктуу сактоо кийинки коопсуз жаңыртууда кошулат.</p>
  <label data-ky="Фондук сүрөт (JPG, PNG, WebP)" data-ru="Фоновое изображение (JPG, PNG, WebP)">Фондук сүрөт (JPG, PNG, WebP)</label><div class="localized-file-picker"><label class="file-picker-button" for="previewBackground" role="button" tabindex="0" data-ky="Файлды тандоо" data-ru="Выбрать файл">Файлды тандоо</label><span id="previewBackgroundName" class="file-picker-name" data-ky="Файл тандалган жок" data-ru="Файл не выбран">Файл тандалган жок</span><input id="previewBackground" class="file-picker-native" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Фондук сүрөт"></div>
@@ -337,8 +340,8 @@ window.__sabakRecoveryCallback = /(?:[?#&])(?:code|access_token|token_hash)=/.te
 </script>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="app.js?v=20261213-fix2"></script>
-<script src="ui.js?v=20261213-fix3"></script>
+<script src="app.js?v=0.4.0"></script>
+<script src="ui.js?v=0.4.0"></script>
 <script src="i18n.js?v=20261210-subject1"></script>
 <script src="design-preview.js?v=20261026-v18"></script>
 <script src="notices.js?v=20261026-v12fix2"></script>
@@ -356,6 +359,6 @@ window.__sabakRecoveryCallback = /(?:[?#&])(?:code|access_token|token_hash)=/.te
   });
 })();
 </script>
-<script src="pwa.js?v=0.3.0"></script>
+<script src="pwa.js?v=0.4.0"></script>
 </body>
 </html>
