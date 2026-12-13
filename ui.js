@@ -3,6 +3,10 @@
  'use strict';
  const $ = id => document.getElementById(id);
  const nav = $('sideNav');
+ const menu = $('mobileMenu'), shade = $('menuShade');
+ function setMenu(open) { nav.classList.toggle('open',open); shade.classList.toggle('open',open); menu.setAttribute('aria-expanded',String(open)); menu.textContent=open?'×':'☰'; }
+ shade.addEventListener('click',()=>setMenu(false));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
  let current = 'home';
  let lang = localStorage.getItem('sabak-language') === 'ru' ? 'ru' : 'ky';
  function translate() {
@@ -25,7 +29,7 @@
      original?.click();
    }
    document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===section));
-   nav.classList.remove('open');
+   setMenu(false);
    if (section === 'home') refreshHome();
    if (section === 'cabinet') window.sabakNoticesCabinet?.();
    window.scrollTo({top:0,behavior:'instant'});
@@ -52,7 +56,7 @@
  $('settingsAccount').addEventListener('click',()=>go('cabinet'));
  $('sideLogin').addEventListener('click',()=>go('cabinet'));
  $('sideLogout').addEventListener('click',async()=>{if (typeof client!=='undefined' && client) {await client.auth.signOut();}go('home');});
- $('mobileMenu').addEventListener('click',()=>nav.classList.toggle('open'));
+ menu.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
  $('siteLanguage').addEventListener('change',e=>{lang=e.target.value;localStorage.setItem('sabak-language',lang);translate();if(current==='cabinet')window.sabakNoticesCabinet?.()});
  // Sync with the old tab buttons if the app triggers them itself.
  ['teacher','cabinet','admin','director'].forEach(s=>$(s+'Tab')?.addEventListener('click',()=>{if(current!==s)go(s)}));

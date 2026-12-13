@@ -129,13 +129,17 @@ async function updateSurveyAccess() {
   $('surveyAuthNotice').textContent = sessionUser
     ? (isSuperAdminUser ? 'Супер администратор сабакка талдоо бере албайт.' : 'Талдоо үчүн аккаунтуңуз ушул мектептеги активдүү мугалим профилине байланышкан болушу керек.')
     : 'Талдоо жүргүзүү үчүн «Жеке кабинет» же «Администратор» бөлүмүнөн аккаунтуңузга кириңиз.';
-  $('submitBtn').disabled = !allowed;
+  $('submitBtn').disabled = !allowed || !directory.teachers.length || !directory.subjects.length || !directory.classes.length || $('observedTeacherSelect').disabled;
   return allowed;
 }
 async function refreshDirectory() {
   const request = ++directoryRequest;
   const schoolId = Number($('schoolSelect').value);
   $('directoryStatus').textContent = '';
+  directory = {teachers:[], subjects:[], classes:[]};
+  observerTeachers = [];
+  for (const id of directorySelects) { $(id).replaceChildren(new Option('—', '')); $(id).disabled = true; }
+  $('submitBtn').disabled = true;
   $('testModePanel').classList.toggle('hidden', !testModeAuthorized || schoolId !== 1);
   if (schoolId !== 1) {
     $('testModeToggle').checked = false;
@@ -148,6 +152,12 @@ async function refreshDirectory() {
   for (const id of directorySelects) $(id).disabled = true;
   $('directoryStatus').textContent = 'Тизмелер жүктөлүүдө...';
   if (!client) return;
+  const auth = await client.auth.getUser();
+  if (request !== directoryRequest) return;
+  if (auth.error || !auth.data?.user) {
+    $('directoryStatus').textContent = 'Тизмелерди көрүү үчүн аккаунтуңузга кириңиз.';
+    return;
+  }
   const test = testModeEnabled();
   const [mainResult, observerResult] = await Promise.all([
     client.rpc(test ? 'get_test_observation_directory' : 'get_observation_directory', {p_school_id: schoolId}),
@@ -173,6 +183,7 @@ async function refreshDirectory() {
   for (const id of directorySelects) $(id).disabled = !complete;
   // Талдоочунун аты бардык ролдор үчүн аккаунттагы мугалим профилинен гана алынат.
   await updateSurveyAccess();
+  if (request !== directoryRequest) return;
   const mine = myTeacherProfile && Number(myTeacherProfile.school_id) === schoolId && myTeacherProfile.is_active === true
     ? observerTeachers.find(t => Number(t.id) === Number(myTeacherProfile.id)) : null;
   $('teacherSelect').disabled = true;
@@ -1048,9 +1059,12 @@ async function loadLinkRequestStatus() {
 async function loadLinkRequestTeachers() {
   const schoolId = Number($('requestSchool').value);
   const select = $('requestTeacher'); select.replaceChildren(new Option('Мугалимди тандаңыз',''));
-  if (!schoolId) return;
+  if (!schoolId || !client) return;
+  const auth = await client.auth.getUser();
+  if (auth.error || !auth.data?.user || Number($('requestSchool').value) !== schoolId) return;
   const {data,error} = await client.rpc('get_observation_directory',{p_school_id:schoolId});
   if (error) { $('teacherLinkStatus').textContent = 'Мугалимдер жүктөлгөн жок: ' + error.message; return; }
+  if (Number($('requestSchool').value) !== schoolId || !(await client.auth.getUser()).data?.user) return;
   for (const teacher of (data?.teachers||[])) select.add(new Option(teacher.full_name,String(teacher.id)));
   if (linkRequestData && Number(linkRequestData.school_id) === schoolId) select.value = String(linkRequestData.teacher_id);
 }
@@ -1438,3 +1452,13 @@ $('cabinetCombinedPdf')?.addEventListener('click', () => {
 });
 
 loadSchools().then(async () => { await checkSession(); await updateTestModeAccess(); await updateSurveyAccess(); if (recoveryLinkHint || recoveryFromPendingLink || passwordRecoveryMode) tab('cabinet'); });
+
+// Refresh catalogue on authentication transitions, outside the auth callback.
+if (client) client.auth.onAuthStateChange((event) => {
+  if (event === 'SIGNED_OUT') {
+    ++directoryRequest; directory = {teachers:[],subjects:[],classes:[]}; observerTeachers = [];
+    for (const id of directorySelects) { $(id).replaceChildren(new Option('—','')); $(id).disabled = true; }
+    $('requestTeacher').replaceChildren(new Option('—','')); $('submitBtn').disabled = true;
+  }
+  if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') setTimeout(() => updateTestModeAccess().catch(console.warn), 0);
+});
